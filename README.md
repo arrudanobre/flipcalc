@@ -1,36 +1,37 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# FlipCalc 🟢
 
-## Getting Started
+FlipCalc é um sistema SaaS PWA progressivo de gestão de rentabilidade, focado em revendedores de eletrônicos (especialmente celulares, notebooks, tablets e etc.). Ele permite calcular margens em tempo real com base no mercado da OLX, transferir as compras aprovadas diretamente para o estoque, controlar o "aging" (dias parado) e registrar o histórico completo da operação – tudo persistido localmente via `localStorage`.
 
-First, run the development server:
+## 🚀 Funcionalidades Principais
+
+- **Dashboard:** Visão holística do negócio. Acompanha o Lucro Total, Capital Girado, Margem Média, cards com "Top Flips" (itens mais rentáveis), Gráficos de Defasagem em relação ao custo e painéis indicando a saúde de rodízio de caixa (Aging).
+- **Calculadora:** Engine de análise visual e síncrona. Digite o Custo, Extras, e insira links da OLX para ter uma apuração imediata se o negócio vale ou não a pena baseado num farol de Veredicto (🚀 Excelente, ⚠️ Atenção, 🚫 Insuficiente ou 💀 Prejuízo).
+- **Estoque:** CRUD completo dos seus ativos. Funciona via Modal de cadastro, e lida de forma condicional caso o Item seja um "Celular" (exigindo abas específicas de Bateria, iCloud, Caixa e IMEI).
+- **Histórico:** Tabela que contém a listagem de todos os estudos feitos via calculadora. Oferece funcionalidade vitais como Backup (Export/Import de toda a store do Zustand para JSON) e Wipes limpos de conta.
+
+## 🛠️ Stack Tecnológica
+
+- **Framework:** [Next.js 14](https://nextjs.org/) (App Router, Tailwind CSS, TypeScript).
+- **Design System:** Tonal Stacking e Glassmorphism. UI baseada no Radix via `shadcn/ui`.
+- **Global State:** [Zustand](https://github.com/pmndrs/zustand) (middleware `persist`).
+- **Gráficos:** [Recharts](https://recharts.org/en-US/)
+- **PWA:** `next-pwa`
+
+## 📦 Como rodar localmente
+
+Certifique-se que você tenha o Node instalado. A pasta do repositório gerada se chama `flipcalc-app`.
 
 ```bash
+# Navegue até a pasta
+cd flipcalc-app
+
+# Instale os pacotes de dependência
+npm install
+
+# Rode a infra de desenvolvedor
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Acesse via [http://localhost:3000/](http://localhost:3000/).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+> **Nota sobre Build / PWA**: Para enxergar as capabilities reais de Manifest/PWA, você precisa rodar o build no modo de produção (`npm run build` seguido por `npm run start`).
